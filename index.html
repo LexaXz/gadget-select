@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,460 +6,277 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 <title>GADGET SELECT — Мир технологий</title>
-<meta name="description" content="GADGET SELECT — интересные гаджеты, технологии и подборки полезных устройств.">
+<meta name="description" content="GADGET SELECT — подборка интересных гаджетов и полезной электроники.">
 <style>
 :root {
-  --bg:#090909;
-  --panel:#121212;
-  --gold:#c9a45c;
-  --gold2:#f0d69b;
-  --text:#f7f5f0;
-  --muted:#99958d;
+  --bg:#090909;--panel:#121212;--gold:#c9a45c;
+  --gold2:#f0d69b;--text:#f7f5f0;--muted:#99958d;
 }
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.95);border-bottom:1px solid #28231b}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span,h1 span{color:var(--gold)}
+nav{display:flex;gap:22px;color:#ccc;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{min-height:500px;display:flex;align-items:center;background:linear-gradient(90deg,#090909 5%,rgba(9,9,9,.88) 50%,rgba(9,9,9,.2)),url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1800") center/cover}
+.hero-content{max-width:660px;padding:80px 0}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:4px;text-transform:uppercase;margin-bottom:20px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin-bottom:23px}
+.hero p{color:#c5c1b9;font-size:17px;max-width:510px}
+.btn{display:inline-block;margin-top:30px;padding:15px 27px;background:var(--gold);color:#100e09;font-weight:bold}
+section{padding:70px 0}
+.section-head{margin-bottom:30px}
+h2{font-size:clamp(27px,4vw,38px)}
+.section-sub{color:var(--muted);font-size:14px;margin-top:8px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.category{background:var(--panel);border:1px solid #28231b;padding:22px 15px;text-align:center;cursor:pointer}
+.category:hover{border-color:var(--gold)}
+.symbol{font-size:32px;margin-bottom:8px}
+.category strong{display:block}
+.category small{color:var(--muted)}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+.search{flex:1;min-width:220px;padding:14px 17px;background:#151515;border:1px solid #373027;color:white;outline:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{background:#151515;border:1px solid #373027;color:#ccc;padding:10px 13px;font-size:13px}
+.filter.active,.filter:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid #29251f;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#9c7941}
+.product-image{height:225px;background:#1a1a1a;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.card-info{padding:20px}
+.tag{display:inline-block;color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:9px}
+.card h3{font-size:19px;margin-bottom:9px}
+.card p{font-size:13px;color:var(--muted);min-height:42px}
+.price-note{color:var(--gold2);font-size:12px;margin-top:14px}
+.buy{display:block;text-align:center;margin-top:17px;padding:12px;border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:bold}
+.buy:hover{background:var(--gold);color:#111}
+.about{background:linear-gradient(130deg,#17140f,#0d0d0d);border-top:1px solid #332a1b}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+.about p{color:#aaa;margin-top:17px}
+.feature{display:flex;gap:15px;padding:16px 0;border-bottom:1px solid #30291e}
+.feature-icon{font-size:24px}
+.feature small{display:block;color:var(--muted)}
+.disclosure{padding:23px;background:#121212;border:1px solid #30291e;color:#aaa;font-size:12px;margin-top:35px}
+footer{padding:38px 0;text-align:center;color:#888;font-size:13px}
+footer .logo{margin-bottom:10px}
+footer a{color:var(--gold)}
+@media(max-width:800px){
+ nav{gap:12px;font-size:12px}
+ .products{grid-template-columns:repeat(2,1fr)}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .about-grid{grid-template-columns:1fr}
 }
-a {color:inherit;text-decoration:none}
-button {font:inherit;cursor:pointer}
-.container {width:min(1160px,92%);margin:auto}
-header {
-  position:sticky;top:0;z-index:10;
-  background:rgba(9,9,9,.94);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid #28231b;
-}
-.nav {
-  min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
-}
-.logo {font-size:23px;font-weight:900;letter-spacing:2px}
-.logo span {color:var(--gold)}
-nav {display:flex;gap:27px;color:#ccc;font-size:14px}
-nav a:hover {color:var(--gold)}
-.hero {
-  min-height:530px;display:flex;align-items:center;
-  position:relative;overflow:hidden;
-  background:
-  linear-gradient(90deg,#090909 5%,rgba(9,9,9,.93) 42%,rgba(9,9,9,.15)),
-  url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1800") center/cover;
-}
-.hero-content {max-width:660px;padding:90px 0}
-.eyebrow {
-  color:var(--gold);font-size:12px;
-  letter-spacing:4px;text-transform:uppercase;
-  margin-bottom:22px;
-}
-h1 {
-  font-size:clamp(42px,7vw,76px);
-  line-height:1.05;letter-spacing:-2px;
-  margin-bottom:23px;
-}
-h1 span {color:var(--gold)}
-.hero p {color:#c5c1b9;font-size:17px;max-width:510px}
-.btn {
-  display:inline-block;margin-top:30px;
-  padding:15px 27px;background:var(--gold);
-  color:#100e09;font-weight:bold;
-  border:1px solid var(--gold);
-  transition:.25s;
-}
-.btn:hover {background:var(--gold2);transform:translateY(-2px)}
-section {padding:75px 0}
-.section-head {
-  display:flex;justify-content:space-between;
-  align-items:end;gap:20px;margin-bottom:32px;
-}
-h2 {font-size:clamp(27px,4vw,38px);line-height:1.2}
-.section-sub {color:var(--muted);font-size:14px;margin-top:8px}
-.categories {
-  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
-}
-.category {
-  background:var(--panel);border:1px solid #28231b;
-  padding:25px 18px;text-align:center;
-  transition:.25s;cursor:pointer;
-}
-.category:hover {
-  border-color:var(--gold);transform:translateY(-4px);
-}
-.category .symbol {font-size:34px;margin-bottom:10px}
-.category strong {display:block}
-.category small {color:var(--muted)}
-.toolbar {
-  display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px;
-}
-.search {
-  flex:1;min-width:220px;
-  padding:14px 17px;background:#151515;
-  border:1px solid #373027;color:white;
-  outline:none;
-}
-.search:focus {border-color:var(--gold)}
-.filters {display:flex;gap:8px;flex-wrap:wrap}
-.filter {
-  background:#151515;border:1px solid #373027;
-  color:#ccc;padding:11px 15px;font-size:13px;
-}
-.filter.active,.filter:hover {
-  background:var(--gold);color:#111;border-color:var(--gold);
-}
-.products {
-  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
-}
-.card {
-  background:var(--panel);border:1px solid #29251f;
-  overflow:hidden;transition:.25s;
-}
-.card:hover {transform:translateY(-5px);border-color:#9c7941}
-.product-image {
-  height:230px;background:#1a1a1a;overflow:hidden;
-}
-.product-image img {
-  width:100%;height:100%;object-fit:cover;
-  transition:.4s;
-}
-.card:hover .product-image img {transform:scale(1.05)}
-.card-info {padding:21px}
-.tag {
-  display:inline-block;color:var(--gold);
-  font-size:11px;letter-spacing:1px;
-  text-transform:uppercase;margin-bottom:9px;
-}
-.card h3 {font-size:19px;margin-bottom:9px}
-.card p {font-size:13px;color:var(--muted);min-height:42px}
-.price-note {color:var(--gold2);font-size:12px;margin-top:14px}
-.buy {
-  display:block;text-align:center;
-  margin-top:17px;padding:12px;
-  border:1px solid var(--gold);color:var(--gold);
-  font-size:13px;font-weight:bold;
-  transition:.2s;
-}
-.buy:hover {background:var(--gold);color:#111}
-.buy.disabled {opacity:.55;cursor:not-allowed}
-.about {
-  background:linear-gradient(130deg,#17140f,#0d0d0d);
-  border-top:1px solid #332a1b;
-  border-bottom:1px solid #332a1b;
-}
-.about-grid {
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:45px;align-items:center;
-}
-.about p {color:#aaa;margin-top:17px}
-.feature {
-  display:flex;gap:15px;padding:16px 0;
-  border-bottom:1px solid #30291e;
-}
-.feature-icon {font-size:24px}
-.feature strong {display:block}
-.feature small {color:var(--muted)}
-.disclosure {
-  padding:25px;background:#121212;
-  border:1px solid #30291e;color:#aaa;
-  font-size:12px;margin-top:35px;
-}
-footer {padding:38px 0;text-align:center;color:#888;font-size:13px}
-footer .logo {margin-bottom:10px}
-footer a {color:var(--gold)}
-@media(max-width:800px) {
-  nav {gap:12px;font-size:12px}
-  .products {grid-template-columns:repeat(2,1fr)}
-  .categories {grid-template-columns:repeat(2,1fr)}
-  .about-grid {grid-template-columns:1fr}
-}
-@media(max-width:520px) {
-  .nav {min-height:65px}
-  .logo {font-size:18px}
-  nav {gap:10px}
-  nav a {font-size:11px}
-  .hero {min-height:480px}
-  .hero-content {padding:70px 0}
-  .products {grid-template-columns:1fr}
-  .product-image {height:240px}
-  section {padding:55px 0}
-  .section-head {align-items:start;flex-direction:column}
+@media(max-width:520px){
+ .nav{min-height:65px}.logo{font-size:18px}
+ nav{gap:9px}nav a{font-size:11px}
+ .hero{min-height:440px}
+ .products{grid-template-columns:1fr}
+ .product-image{height:240px}
+ section{padding:50px 0}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="container nav">
-    <a class="logo" href="#">GADGET <span>SELECT</span></a>
-    <nav>
-      <a href="#home">Главная</a>
-      <a href="#categories">Категории</a>
-      <a href="#catalog">Каталог</a>
-      <a href="#about">О нас</a>
-    </nav>
-  </div>
+<div class="container nav">
+<a class="logo" href="#">GADGET <span>SELECT</span></a>
+<nav>
+<a href="#home">Главная</a>
+<a href="#categories">Категории</a>
+<a href="#catalog">Каталог</a>
+<a href="#about">О нас</a>
+</nav>
+</div>
 </header>
 
 <main>
 <section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
-      <div class="eyebrow">Технологии нового поколения</div>
-      <h1>МИР ГАДЖЕТОВ <span>БУДУЩЕГО</span></h1>
-      <p>
-        Открывай интересные устройства, находи полезные
-        технологии и выбирай гаджеты, которые делают жизнь лучше.
-      </p>
-      <a href="#catalog" class="btn">СМОТРЕТЬ КАТАЛОГ →</a>
-    </div>
-  </div>
+<div class="container">
+<div class="hero-content">
+<div class="eyebrow">Технологии нового поколения</div>
+<h1>МИР ГАДЖЕТОВ <span>БУДУЩЕГО</span></h1>
+<p>Открывай интересные устройства, находи полезные технологии и выбирай гаджеты для повседневной жизни.</p>
+<a href="#catalog" class="btn">СМОТРЕТЬ КАТАЛОГ →</a>
+</div>
+</div>
 </section>
 
 <section id="categories">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <h2>НАШИ КАТЕГОРИИ</h2>
-        <p class="section-sub">Технологии для каждого дня</p>
-      </div>
-    </div>
-    <div class="categories">
-      <div class="category" onclick="setCategory('Смартфоны')">
-        <div class="symbol">📱</div>
-        <strong>Смартфоны</strong>
-        <small>Мобильные технологии</small>
-      </div>
-      <div class="category" onclick="setCategory('Часы')">
-        <div class="symbol">⌚</div>
-        <strong>Умные часы</strong>
-        <small>Умные помощники</small>
-      </div>
-      <div class="category" onclick="setCategory('Наушники')">
-        <div class="symbol">🎧</div>
-        <strong>Наушники</strong>
-        <small>Музыка и комфорт</small>
-      </div>
-      <div class="category" onclick="setCategory('Для дома')">
-        <div class="symbol">🏠</div>
-        <strong>Для дома</strong>
-        <small>Умные решения</small>
-      </div>
-    </div>
-  </div>
+<div class="container">
+<div class="section-head">
+<h2>НАШИ КАТЕГОРИИ</h2>
+<p class="section-sub">Технологии для каждого дня</p>
+</div>
+<div class="categories">
+<div class="category" onclick="setCategory('Часы')"><div class="symbol">⌚</div><strong>Часы</strong><small>Умные помощники</small></div>
+<div class="category" onclick="setCategory('Наушники')"><div class="symbol">🎧</div><strong>Наушники</strong><small>Музыка и комфорт</small></div>
+<div class="category" onclick="setCategory('Для дома')"><div class="symbol">🏠</div><strong>Для дома</strong><small>Умные решения</small></div>
+<div class="category" onclick="setCategory('Авто')"><div class="symbol">🚗</div><strong>Авто</strong><small>Полезные устройства</small></div>
+</div>
+</div>
 </section>
 
 <section id="catalog">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <h2>ВЫБОР GADGET SELECT</h2>
-        <p class="section-sub">Подборка интересных устройств</p>
-      </div>
-    </div>
+<div class="container">
+<div class="section-head">
+<h2>ВЫБОР GADGET SELECT</h2>
+<p class="section-sub">Подборка товаров с Joom</p>
+</div>
+<div class="toolbar">
+<input id="search" class="search" placeholder="Найти гаджет..." oninput="renderProducts()">
+<div class="filters">
+<button class="filter active" onclick="setCategory('Все')">Все</button>
+<button class="filter" onclick="setCategory('Часы')">Часы</button>
+<button class="filter" onclick="setCategory('Наушники')">Наушники</button>
+<button class="filter" onclick="setCategory('Для дома')">Для дома</button>
+<button class="filter" onclick="setCategory('Авто')">Авто</button>
+<button class="filter" onclick="setCategory('Аксессуары')">Аксессуары</button>
+</div>
+</div>
 
-    <div class="toolbar">
-      <input id="search" class="search"
-        placeholder="Найти гаджет..."
-        oninput="renderProducts()">
-      <div class="filters">
-        <button class="filter active" onclick="setCategory('Все')">Все</button>
-        <button class="filter" onclick="setCategory('Смартфоны')">Смартфоны</button>
-        <button class="filter" onclick="setCategory('Часы')">Часы</button>
-        <button class="filter" onclick="setCategory('Наушники')">Наушники</button>
-        <button class="filter" onclick="setCategory('Для дома')">Для дома</button>
-      </div>
-    </div>
+<div class="products" id="products"></div>
 
-    <div class="products" id="products"></div>
-
-    <div class="disclosure">
-      <strong style="color:var(--gold)">Информация о товарах</strong><br>
-      Представленные устройства являются примерами категорий
-      для ознакомления. Актуальные цены, наличие и характеристики
-      необходимо проверять на страницах продавцов.
-    </div>
-  </div>
+<div class="disclosure">
+<strong style="color:var(--gold)">Информация о товарах</strong><br>
+Цены, наличие, характеристики и условия доставки проверяйте на странице Joom. Некоторые ссылки являются партнёрскими: при покупке мы можем получить вознаграждение.
+</div>
+</div>
 </section>
 
 <section class="about" id="about">
-  <div class="container about-grid">
-    <div>
-      <div class="eyebrow">О нашем проекте</div>
-      <h2>ТЕХНОЛОГИИ.<br><span style="color:var(--gold)">ВЫБОР.</span><br>КАЧЕСТВО.</h2>
-      <p>
-        GADGET SELECT — независимый проект о современных гаджетах.
-        Мы хотим помогать находить интересные устройства и
-        знакомиться с технологическими новинками.
-      </p>
-    </div>
-    <div>
-      <div class="feature">
-        <div class="feature-icon">🔎</div>
-        <div><strong>Интересные находки</strong><small>Собираем интересные товары в одном месте.</small></div>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">💡</div>
-        <div><strong>Полезная информация</strong><small>Помогаем изучать характеристики устройств.</small></div>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">✨</div>
-        <div><strong>Современный подход</strong><small>Следим за миром технологий.</small></div>
-      </div>
-    </div>
-  </div>
+<div class="container about-grid">
+<div>
+<div class="eyebrow">О нашем проекте</div>
+<h2>ТЕХНОЛОГИИ.<br><span style="color:var(--gold)">ВЫБОР.</span><br>КАЧЕСТВО.</h2>
+<p>GADGET SELECT — независимый проект о современных гаджетах. Мы собираем интересные устройства и помогаем знакомиться с новинками.</p>
+</div>
+<div>
+<div class="feature"><div class="feature-icon">🔎</div><div><strong>Интересные находки</strong><small>Собираем интересные товары в одном месте.</small></div></div>
+<div class="feature"><div class="feature-icon">💡</div><div><strong>Полезная информация</strong><small>Помогаем изучать характеристики устройств.</small></div></div>
+<div class="feature"><div class="feature-icon">✨</div><div><strong>Современный подход</strong><small>Следим за миром технологий.</small></div></div>
+</div>
+</div>
 </section>
 </main>
 
 <footer>
-  <div class="container">
-    <div class="logo">GADGET <span>SELECT</span></div>
-    <p>Мир современных технологий</p>
-    <p style="margin-top:12px">
-      <a href="#home">Наверх ↑</a>
-    </p>
-    <p style="margin-top:20px">© <span id="year"></span> GADGET SELECT</p>
-    <p style="margin-top:8px;font-size:11px">
-      Некоторые ссылки на сайте могут быть партнёрскими.
-      При покупке по ним мы можем получить вознаграждение.
-    </p>
-  </div>
+<div class="container">
+<div class="logo">GADGET <span>SELECT</span></div>
+<p>Мир современных технологий</p>
+<p style="margin-top:12px"><a href="#home">Наверх ↑</a></p>
+<p style="margin-top:20px">© <span id="year"></span> GADGET SELECT</p>
+<p style="margin-top:8px;font-size:11px">Некоторые ссылки на сайте являются партнёрскими. При покупке по ним мы можем получить вознаграждение.</p>
+</div>
 </footer>
 
 <script>
-// ======================================
-// НАСТРОЙКА ТОВАРОВ И JOOM ССЫЛОК
-// ======================================
-// Вставляй партнёрскую ссылку Admitad
-// в поле affiliateUrl каждого товара.
-// Пока ссылка пустая — кнопка неактивна.
-
 const products = [
-  {
-    name:"Современный смартфон",
-    category:"Смартфоны",
-    description:"Мобильные технологии для общения, работы и развлечений.",
-    image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700",
-    affiliateUrl:""
-  },
-  {
-    name:"Беспроводные наушники",
-    category:"Наушники",
-    description:"Удобное прослушивание музыки каждый день.",
-    image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700",
-    affiliateUrl:""
-  },
-  {
-    name:"Умные часы",
-    category:"Часы",
-    description:"Современный аксессуар с полезными функциями.",
-    image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",
-    affiliateUrl:""
-  },
-  {
-    name:"Портативная колонка",
-    category:"Наушники",
-    description:"Музыка дома, на прогулке и в путешествии.",
-    image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=700",
-    affiliateUrl:""
-  },
-  {
-    name:"Умный светильник",
-    category:"Для дома",
-    description:"Создай уютную атмосферу в своём пространстве.",
-    image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=700",
-    affiliateUrl:""
-  },
-  {
-    name:"Аксессуары для смартфона",
-    category:"Для дома",
-    description:"Практичные аксессуары для повседневного использования.",
-    image:"https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=700",
-    affiliateUrl:""
-  }
+{
+name:"Мужские беговые часы с будильником",
+category:"Часы",
+description:"Спортивные часы для повседневного использования и тренировок.",
+image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",
+affiliateUrl:"https://aflink.ru/g/18vhi6r5cv14f95be3b979deb39b46/?erid=5jtCeReNwxHpfQTFuc3CS5J&subid=2&ulp=https%3A%2F%2Fwww.joom.ru%2Fru%2Fproducts%2F6af5d5439da4ed01f75eb32b%3FopenPayload%3D%257B%2522position%2522%253A12%257D"
+},
+{
+name:"Звёздный проектор",
+category:"Для дома",
+description:"Декоративный свет для уютной атмосферы дома.",
+image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700",
+affiliateUrl:"https://aflink.ru/g/18vhi6r5cv14f95be3b979deb39b46/?erid=5jtCeReNwxHpfQTFuc3CS5J&subid=2&ulp=https%3A%2F%2Fwww.joom.ru%2Fru%2Fproducts%2F67b3223bd4e1410105f0dfae%3FopenPayload%3D%257B%2522position%2522%253A1%257D"
+},
+{
+name:"Прикроватная лампа-динамик с беспроводной зарядкой",
+category:"Для дома",
+description:"Лампа, динамик и беспроводная зарядка в одном устройстве.",
+image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=700",
+affiliateUrl:"https://aflink.ru/g/18vhi6r5cv14f95be3b979deb39b46/?erid=5jtCeReNwxHpfQTFuc3CS5J&subid=2&ulp=https%3A%2F%2Fwww.joom.ru%2Fru%2Fproducts%2F68b1561fc2d50401b60e2578%3FopenPayload%3D%257B%2522position%2522%253A5%257D%26variant_id%3D68b1561fc2d5042db60e257e"
+},
+{
+name:"Светодиодная лампа с пультом",
+category:"Для дома",
+description:"Удобное освещение с дистанционным управлением.",
+image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=700",
+affiliateUrl:"https://aflink.ru/g/18vhi6r5cv14f95be3b979deb39b46/?erid=5jtCeReNwxHpfQTFuc3CS5J&subid=2&ulp=https%3A%2F%2Fwww.joom.ru%2Fru%2Fproducts%2F67c6c67cab9a4101b1743336%3FopenPayload%3D%257B%2522position%2522%253A9%257D%26variant_id%3D67c6c67cab9a4123b1743339"
+},
+{
+name:"Автомобильный пусковой прибор с компрессором",
+category:"Авто",
+description:"Полезное автомобильное устройство для поездок.",
+image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=700",
+affiliateUrl:"https://aflink.ru/g/18vhi6r5cv14f95be3b979deb39b46/?erid=5jtCeReNwxHpfQTFuc3CS5J&subid=2&ulp=https%3A%2F%2Fwww.joom.ru%2Fru%2Fproducts%2F6a87a72428151f010c2a0733%3FopenPayload%3D%257B%2522position%2522%253A7%257D"
+},
+{
+name:"Гаджет Joom №6",
+category:"Аксессуары",
+description:"Посмотри характеристики и подробности товара на Joom.",
+image:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700",
+affiliateUrl:"https://aflink.ru/g/18vhi6r5cv14f95be3b979deb39b46/?erid=5jtCeReNwxHpfQTFuc3CS5J&subid=2&ulp=https%3A%2F%2Fwww.joom.ru%2Fru%2Fproducts%2F69b136efb87caa013376a2b3%3FopenPayload%3D%257B%2522position%2522%253A13%257D"
+},
+{
+name:"Гаджет Joom №7",
+category:"Аксессуары",
+description:"Посмотри характеристики и подробности товара на Joom.",
+image:"https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=700",
+affiliateUrl:"https://aflink.ru/g/18vhi6r5cv14f95be3b979deb39b46/?erid=5jtCeReNwxHpfQTFuc3CS5J&subid=2&ulp=https%3A%2F%2Fwww.joom.ru%2Fru%2Fproducts%2F68edb373b5c7ad01c00dc3ad%3FopenPayload%3D%257B%2522position%2522%253A15%257D%26variant_id%3D68edb373b5c7ad34c00dc3af"
+}
 ];
 
-let currentCategory = "Все";
+let currentCategory="Все";
 
-function setCategory(category) {
-  currentCategory = category;
-  document.querySelectorAll(".filter").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.textContent.trim() === category
-    );
-  });
-  renderProducts();
-  document.getElementById("catalog").scrollIntoView({
-    behavior:"smooth"
-  });
+function setCategory(category){
+currentCategory=category;
+document.querySelectorAll(".filter").forEach(button=>{
+button.classList.toggle("active",button.textContent.trim()===category);
+});
+renderProducts();
+document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
 }
 
-function renderProducts() {
-  const search = document.getElementById("search")
-    .value.toLowerCase().trim();
-
-  const filtered = products.filter(product => {
-    const matchesCategory =
-      currentCategory === "Все" ||
-      product.category === currentCategory;
-
-    const matchesSearch =
-      (product.name + " " + product.description)
-      .toLowerCase().includes(search);
-
-    return matchesCategory && matchesSearch;
-  });
-
-  const container = document.getElementById("products");
-
-  if (!filtered.length) {
-    container.innerHTML =
-      '<p style="color:#aaa">Ничего не найдено.</p>';
-    return;
-  }
-
-  container.innerHTML = filtered.map(product => {
-    const hasLink =
-      /^https?:\/\//i.test(product.affiliateUrl);
-
-    const action = hasLink
-      ? `<a class="buy" href="${escapeHtml(product.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener">ПОСМОТРЕТЬ ТОВАР →</a>`
-      : `<span class="buy disabled">ССЫЛКА СКОРО ПОЯВИТСЯ</span>`;
-
-    return `
-      <article class="card">
-        <div class="product-image">
-          <img src="${escapeHtml(product.image)}"
-            alt="${escapeHtml(product.name)}"
-            loading="lazy">
-        </div>
-        <div class="card-info">
-          <span class="tag">${escapeHtml(product.category)}</span>
-          <h3>${escapeHtml(product.name)}</h3>
-          <p>${escapeHtml(product.description)}</p>
-          <div class="price-note">Проверяйте актуальную цену у продавца</div>
-          ${action}
-        </div>
-      </article>
-    `;
-  }).join("");
+function escapeHtml(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[char]);
 }
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+function renderProducts(){
+const search=document.getElementById("search").value.toLowerCase().trim();
+const filtered=products.filter(product=>{
+const matchesCategory=currentCategory==="Все"||product.category===currentCategory;
+const matchesSearch=(product.name+" "+product.description).toLowerCase().includes(search);
+return matchesCategory&&matchesSearch;
+});
+const container=document.getElementById("products");
+if(!filtered.length){
+container.innerHTML='<p style="color:#aaa">Ничего не найдено.</p>';
+return;
+}
+container.innerHTML=filtered.map(product=>`
+<article class="card">
+<div class="product-image">
+<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy">
+</div>
+<div class="card-info">
+<span class="tag">${escapeHtml(product.category)}</span>
+<h3>${escapeHtml(product.name)}</h3>
+<p>${escapeHtml(product.description)}</p>
+<div class="price-note">Проверяйте актуальную цену у продавца</div>
+<a class="buy" href="${escapeHtml(product.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener">КУПИТЬ НА JOOM →</a>
+</div>
+</article>`).join("");
 }
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
+document.getElementById("year").textContent=new Date().getFullYear();
 renderProducts();
 </script>
 </body>
 </html>
+```
